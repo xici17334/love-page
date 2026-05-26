@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>给最爱的你</title>
+  <style>
+    :root {
+      --rose: #d94f70;
+      --wine: #6f173b;
+      --ink: #321825;
+      --paper: rgba(255, 249, 244, 0.9);
+      --paper-strong: rgba(255, 252, 248, 0.96);
+      --gold: #f0b86c;
+      --teal: #4aa0a0;
+      --shadow: 0 24px 70px rgba(66, 18, 42, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      background: #fff5f6;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+      color: var(--ink);
+      overflow-x: hidden;
+      background:
+        linear-gradient(120deg, rgba(255, 243, 237, 0.72), rgba(255, 223, 230, 0.42)),
+        url("assets/romantic-room.png") center / cover fixed;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(255, 255, 255, 0.8), transparent 22rem),
+        linear-gradient(180deg, rgba(48, 14, 35, 0.05), rgba(48, 14, 35, 0.22));
+      z-index: -1;
+    }
+
+    main {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+    }
+
+    .stage {
+      width: min(1080px, 100%);
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .letter {
+      min-height: 580px;
+      padding: clamp(28px, 5vw, 54px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 8px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter::after {
+      content: "";
+      position: absolute;
+      right: -120px;
+      bottom: -150px;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(217, 79, 112, 0.22), transparent 68%);
+      pointer-events: none;
+    }
+
+    .kicker {
+      margin: 0 0 16px;
+      color: var(--rose);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 9ch;
+      color: var(--wine);
+      font-size: clamp(3.2rem, 9vw, 6.8rem);
+      line-height: 0.98;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 34rem;
+      margin: 26px 0 0;
+      color: rgba(50, 24, 37, 0.82);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.9;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 36px;
+      position: relative;
+      z-index: 1;
+    }
+
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 800;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    .primary {
+      min-height: 48px;
+      padding: 0 24px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--rose), var(--wine));
+      box-shadow: 0 14px 32px rgba(111, 23, 59, 0.28);
+    }
+
+    .secondary {
+      min-height: 48px;
+      padding: 0 20px;
+      color: var(--wine);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(111, 23, 59, 0.16);
+    }
+
+    .love-wall {
+      min-height: 600px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .quote-card {
+      width: min(100%, 440px);
+      min-height: 300px;
+      padding: clamp(26px, 4vw, 42px);
+      border-radius: 8px;
+      background: var(--paper-strong);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 22px;
+      transform: rotate(-1deg);
+      position: relative;
+      z-index: 3;
+    }
+
+    .quote-card::before {
+      content: "❤";
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      color: rgba(217, 79, 112, 0.24);
+      font-size: 2.2rem;
+    }
+
+    .quote {
+      min-height: 8.5em;
+      margin: 0;
+      color: var(--wine);
+      font-size: clamp(1.45rem, 3.4vw, 2.2rem);
+      line-height: 1.55;
+      font-weight: 900;
+      text-wrap: balance;
+    }
+
+    .signature {
+      margin: 0;
+      color: rgba(50, 24, 37, 0.62);
+      font-weight: 700;
+    }
+
+    .note {
+      position: absolute;
+      width: clamp(128px, 18vw, 190px);
+      min-height: 112px;
+      padding: 18px;
+      border-radius: 7px;
+      color: #5d2837;
+      background: rgba(255, 251, 218, 0.9);
+      box-shadow: 0 14px 34px rgba(66, 18, 42, 0.16);
+      font-weight: 800;
+      line-height: 1.55;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .note:nth-child(1) {
+      left: 0;
+      top: 10%;
+      rotate: -8deg;
+      background: rgba(255, 242, 247, 0.9);
+    }
+
+    .note:nth-child(2) {
+      right: 2%;
+      top: 4%;
+      rotate: 7deg;
+      animation-delay: -1.2s;
+    }
+
+    .note:nth-child(3) {
+      left: 4%;
+      bottom: 8%;
+      rotate: 5deg;
+      background: rgba(235, 255, 250, 0.86);
+      animation-delay: -2.4s;
+    }
+
+    .note:nth-child(4) {
+      right: 0;
+      bottom: 14%;
+      rotate: -6deg;
+      background: rgba(255, 233, 221, 0.88);
+      animation-delay: -3.6s;
+    }
+
+    .heart {
+      position: fixed;
+      left: var(--x);
+      bottom: -28px;
+      width: var(--s);
+      height: var(--s);
+      color: var(--c);
+      opacity: 0;
+      transform: translateY(0) rotate(45deg);
+      animation: rise var(--d) linear infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .heart::before,
+    .heart::after,
+    .heart {
+      background: currentColor;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      left: -50%;
+    }
+
+    .heart::after {
+      top: -50%;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      width: min(92vw, 460px);
+      padding: 14px 18px;
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(111, 23, 59, 0.86);
+      box-shadow: 0 16px 34px rgba(50, 24, 37, 0.22);
+      text-align: center;
+      font-weight: 800;
+      opacity: 0;
+      transform: translate(-50%, 20px);
+      transition: opacity 240ms ease, transform 240ms ease;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-18px);
+      }
+    }
+
+    @keyframes rise {
+      0% {
+        opacity: 0;
+        transform: translateY(0) rotate(45deg) scale(0.7);
+      }
+      12% {
+        opacity: 0.72;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-112vh) rotate(45deg) scale(1.25);
+      }
+    }
+
+    @media (max-width: 840px) {
+      body {
+        background-attachment: scroll;
+      }
+
+      main {
+        padding: 18px;
+      }
+
+      .stage {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .letter,
+      .love-wall {
+        min-height: auto;
+      }
+
+      .quote-card {
+        min-height: 270px;
+        transform: none;
+      }
+
+      .note {
+        position: static;
+        width: auto;
+        min-height: 82px;
+        animation: none;
+      }
+
+      .love-wall {
+        grid-template-columns: 1fr 1fr;
+        align-items: stretch;
+      }
+
+      .quote-card {
+        grid-column: 1 / -1;
+        order: -1;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .actions {
+        flex-direction: column;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      .love-wall {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="stage" aria-label="给女朋友的情话网页">
+      <article class="letter">
+        <div>
+          <p class="kicker">TO MY FAVORITE PERSON</p>
+          <h1>给最爱的你</h1>
+          <p class="lead">
+            我把想对你说的话，藏进这个小小的网页里。你每点一次，它就替我认真地说一次：
+            遇见你，是我生活里最温柔、最确定、也最想珍惜的事。
+          </p>
+        </div>
+        <div class="actions">
+          <button class="primary" id="openLove" type="button">打开一封情书</button>
+          <button class="secondary" id="copyLove" type="button">把这句收藏起来</button>
+        </div>
+      </article>
+
+      <section class="love-wall" aria-live="polite">
+        <div class="note">你一笑，我今天就有了光。</div>
+        <div class="note">世界很大，我最想回到你身旁。</div>
+        <div class="note">喜欢你，是我每天都在做的甜事。</div>
+        <div class="note">你在的地方，普通日子也会发亮。</div>
+
+        <article class="quote-card">
+          <p class="quote" id="quote">你不是我生活里的插曲，你是我想反复播放的主旋律。</p>
+          <p class="signature">From: 一直喜欢你的我</p>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">已经替你收藏好这句心动啦</div>
+
+  <script>
+    const quotes = [
+      "你不是我生活里的插曲，你是我想反复播放的主旋律。",
+      "我喜欢你，不只是在浪漫的时候，也在每个平凡到不能再平凡的瞬间。",
+      "如果一天只能拥有一个愿望，我希望醒来第一眼想到的人，永远都是你。",
+      "你出现以后，我才知道原来安心也可以是一种心动。",
+      "我想和你一起，把普通日子过成只属于我们的纪念日。",
+      "你不用变成谁喜欢的样子，因为你现在的样子，已经让我很喜欢很喜欢。",
+      "我见过很多风景，可最想停留的地方，还是你的身边。",
+      "和你聊天时，连标点符号都像带着笑意。",
+      "我想把所有温柔都慢慢给你，不着急，因为余生很长。",
+      "你是我在喧闹世界里，最想认真保护的安静。",
+      "喜欢你这件事，我从来不是临时起意，而是越想越确定。",
+      "如果幸福有形状，大概就是你看向我的那一刻。",
+      "我想牵着你走很多路，春夏秋冬，晴天雨天，都算数。",
+      "你的名字一出现，我心里就会自动亮起一盏灯。",
+      "谢谢你来到我身边，让我觉得被爱和爱人都这么美好。"
+    ];
+
+    const quote = document.querySelector("#quote");
+    const openLove = document.querySelector("#openLove");
+    const copyLove = document.querySelector("#copyLove");
+    const toast = document.querySelector("#toast");
+    let index = 0;
+
+    function nextQuote() {
+      let next = Math.floor(Math.random() * quotes.length);
+      if (next === index) next = (next + 1) % quotes.length;
+      index = next;
+      quote.animate(
+        [
+          { opacity: 1, transform: "translateY(0)" },
+          { opacity: 0, transform: "translateY(10px)" }
+        ],
+        { duration: 140, easing: "ease", fill: "forwards" }
+      ).onfinish = () => {
+        quote.textContent = quotes[index];
+        quote.animate(
+          [
+            { opacity: 0, transform: "translateY(-8px)" },
+            { opacity: 1, transform: "translateY(0)" }
+          ],
+          { duration: 240, easing: "ease-out", fill: "forwards" }
+        );
+      };
+      burstHearts(10);
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function burstHearts(count) {
+      for (let i = 0; i < count; i += 1) {
+        window.setTimeout(createHeart, i * 70);
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement("span");
+      const colors = ["#d94f70", "#f0b86c", "#ff8fa3", "#4aa0a0"];
+      heart.className = "heart";
+      heart.style.setProperty("--x", `${Math.random() * 100}vw`);
+      heart.style.setProperty("--s", `${10 + Math.random() * 18}px`);
+      heart.style.setProperty("--d", `${5 + Math.random() * 4}s`);
+      heart.style.setProperty("--c", colors[Math.floor(Math.random() * colors.length)]);
+      document.body.appendChild(heart);
+      heart.addEventListener("animationend", () => heart.remove());
+    }
+
+    openLove.addEventListener("click", nextQuote);
+    copyLove.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(quote.textContent);
+        showToast("已经替你收藏好这句心动啦");
+      } catch {
+        showToast("这句很适合截图收藏");
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === " " || event.key === "Enter") {
+        nextQuote();
+      }
+    });
+
+    window.setInterval(createHeart, 1200);
+    burstHearts(8);
+  </script>
+</body>
+</html>
